@@ -113,7 +113,6 @@ public class Benchmark {
     }
 
     public static void main(String[] args) {
-        // Запускаем несколько тестов с разными параметрами
         System.out.println("########## ТЕСТ 1 ##########");
         runBenchmark(1000, 20, 30, 2000);
         System.out.println();
