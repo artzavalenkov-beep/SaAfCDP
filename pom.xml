@@ -40,7 +40,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.2.0</version>
                 <configuration>
-                    <mainClass>ru.vsu.cs.SiACOD.zavalenkov.Benchmark</mainClass>
+                    <mainClass>SiACODe_Task_1.Benchmark</mainClass>
                 </configuration>
             </plugin>
         </plugins>

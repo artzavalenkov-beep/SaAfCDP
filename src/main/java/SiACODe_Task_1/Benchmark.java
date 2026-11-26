@@ -1,4 +1,4 @@
-package ru.vsu.cs.SiACOD.zavalenkov;
+package SiACODe_Task_1;
 
 import java.util.ArrayList;
 import java.util.Collections;
