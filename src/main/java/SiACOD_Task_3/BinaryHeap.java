@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 
-public class BinaryHeap {
+public class BinaryHeap implements Heap {
     private ArrayList<Job> heap = new ArrayList<>();
     private Comparator<Job> comparator;
     private HashMap<Long, Integer> positions = new HashMap<>();
@@ -12,11 +12,11 @@ public class BinaryHeap {
     public BinaryHeap(Comparator<Job> comparator) {
         this.comparator = comparator;
     }
-
+    @Override
     public int size() {
         return heap.size();
     }
-
+    @Override
     public boolean isEmpty() {
         return heap.isEmpty();
     }
@@ -47,13 +47,14 @@ public class BinaryHeap {
         positions.put(second.getId(), firstIndex);
         positions.put(first.getId(), secondIndex);
     }
+    @Override
     public Job peek() {
         if (heap.isEmpty()) {
             return null;
         }
         return heap.get(0);
     }
-
+    @Override
     public void push(Job job) {
         int index = heap.size();
 
@@ -78,7 +79,7 @@ public class BinaryHeap {
             index = parentIndex;
         }
     }
-
+    @Override
     public Job pop() {
         if (heap.isEmpty()) {
             return null;
@@ -124,6 +125,7 @@ public class BinaryHeap {
             index = bestIndex;
         }
     }
+    @Override
     public Job replaceTop(Job newJob) {
         if (heap.isEmpty()) {
             push(newJob);
@@ -141,7 +143,7 @@ public class BinaryHeap {
 
         return oldTop;
     }
-
+    @Override
     public void heapify(ArrayList<Job> jobs) {
         heap = jobs;
 
@@ -156,7 +158,7 @@ public class BinaryHeap {
             siftDown(i);
         }
     }
-
+    @Override
     public boolean change(long id, int newUrgency, int newWork) {
         Integer index = positions.get(id);
 
